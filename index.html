@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С Днём матери!</title>
+<style>
+  :root{--rose:#e8607a;--deep:#8a2f4a;--cream:#fff6ef;--gold:#f2b84b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--deep);
+    background:linear-gradient(160deg,#ffe3ea 0%,#fff0e0 55%,#ffe9c9 100%);overflow-x:hidden}
+  .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .heart{position:absolute;bottom:-40px;opacity:.0;animation:rise linear infinite}
+  @keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.8}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+  main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 20px 60px;text-align:center}
+  .flower{font-size:64px;animation:sway 3s ease-in-out infinite;display:inline-block}
+  @keyframes sway{50%{transform:rotate(8deg) scale(1.08)}}
+  h1{font-size:clamp(34px,7vw,56px);margin:10px 0 6px;color:var(--rose);text-shadow:0 2px 0 #fff}
+  .sub{font-size:20px;margin-bottom:28px}
+  .card{background:var(--cream);border-radius:24px;padding:30px 24px;box-shadow:0 10px 30px rgba(138,47,74,.15);
+    border:2px solid #ffd6df}
+  .stanza{font-size:clamp(18px,3.6vw,22px);line-height:1.7;margin-bottom:22px;font-style:italic;
+    opacity:0;transform:translateY(14px);animation:show .9s forwards}
+  .stanza:nth-child(1){animation-delay:.3s}.stanza:nth-child(2){animation-delay:1.2s}
+  .stanza:nth-child(3){animation-delay:2.1s}.stanza:nth-child(4){animation-delay:3s}
+  @keyframes show{to{opacity:1;transform:none}}
+  .sign{margin-top:8px;font-size:22px;color:var(--rose)}
+  button{margin-top:26px;font:inherit;font-size:20px;padding:14px 30px;border:0;border-radius:40px;cursor:pointer;
+    color:#fff;background:linear-gradient(135deg,var(--rose),#f08a5d);box-shadow:0 6px 16px rgba(232,96,122,.4);
+    transition:transform .15s}
+  button:hover{transform:scale(1.05)}
+  .hint{margin-top:10px;font-size:14px;opacity:.7}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<main>
+  <div class="flower">🌷</div>
+  <h1>С Днём матери!</h1>
+  <p class="sub" id="sub">Любимая мамочка, это тебе 💐</p>
+
+  <div class="card">
+    <p class="stanza">С Днём матери, родная мама,<br>Тебя я от души люблю.<br>Ты рядом в радости и драме,<br>За всё «спасибо» говорю.</p>
+    <p class="stanza">Твои заботливые руки<br>Согрели детство и меня.<br>Не знаю я милее звуков,<br>Чем голос твой в начале дня.</p>
+    <p class="stanza">Пусть будет дом твой полон света,<br>Здоровья, радости, тепла,<br>Пусть не кончается то лето,<br>Чтоб жизнь прекрасною была.</p>
+    <p class="stanza">Спасибо, мама, что ты рядом,<br>Что любишь, веришь и прощаешь.<br>Ты — мне и счастье, и награда,<br>Тебя я крепко обнимаю.</p>
+    <p class="sign">Твой любящий сын ❤</p>
+  </div>
+
+  <button id="play">🎵 Включить музыку</button>
+  <p class="hint">Мелодия — «Ода к радости» Бетховена</p>
+</main>
+
+<script>
+// ---- Имя мамы (можно поменять или открыть страницу с ?name=Ольга) ----
+const params = new URLSearchParams(location.search);
+const name = params.get('name');
+if (name) document.getElementById('sub').textContent = name + ', это тебе 💐';
+
+// ---- Падающие сердечки ----
+const box = document.getElementById('hearts');
+const icons = ['❤','💖','🌸','🌷','✨'];
+for (let i = 0; i < 24; i++) {
+  const h = document.createElement('span');
+  h.className = 'heart';
+  h.textContent = icons[i % icons.length];
+  h.style.left = Math.random() * 100 + '%';
+  h.style.fontSize = 16 + Math.random() * 26 + 'px';
+  h.style.animationDuration = 8 + Math.random() * 10 + 's';
+  h.style.animationDelay = -Math.random() * 14 + 's';
+  box.appendChild(h);
+}
+
+// ---- Музыка: «Ода к радости» (Л. ван Бетховен, public domain), синтез в браузере ----
+const N = {C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392.0,G3:196.0,C3:130.81};
+const melody = [
+  ['E4',1],['E4',1],['F4',1],['G4',1],['G4',1],['F4',1],['E4',1],['D4',1],
+  ['C4',1],['C4',1],['D4',1],['E4',1],['E4',1.5],['D4',.5],['D4',2],
+  ['E4',1],['E4',1],['F4',1],['G4',1],['G4',1],['F4',1],['E4',1],['D4',1],
+  ['C4',1],['C4',1],['D4',1],['E4',1],['D4',1.5],['C4',.5],['C4',2],
+  ['D4',1],['D4',1],['E4',1],['C4',1],['D4',1],['E4',.5],['F4',.5],['E4',1],['C4',1],
+  ['D4',1],['E4',.5],['F4',.5],['E4',1],['D4',1],['C4',1],['D4',1],['G3',2],
+  ['E4',1],['E4',1],['F4',1],['G4',1],['G4',1],['F4',1],['E4',1],['D4',1],
+  ['C4',1],['C4',1],['D4',1],['E4',1],['D4',1.5],['C4',.5],['C4',2]
+];
+const BEAT = 0.42; // секунд на долю (весёлый темп)
+let ctx = null, playing = false, timer = null, master = null;
+
+function tone(freq, start, dur, type, vol) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.exponentialRampToValueAtTime(vol, start + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  o.connect(g); g.connect(master);
+  o.start(start); o.stop(start + dur + 0.05);
+}
+
+function playRound() {
+  let t = ctx.currentTime + 0.1, total = 0;
+  melody.forEach(([n, b], i) => {
+    const d = b * BEAT;
+    tone(N[n], t, d * 0.95, 'triangle', 0.28);
+    if (i % 4 === 0) tone(N.C3, t, d * 2, 'sine', 0.12); // мягкий бас
+    t += d; total += d;
+  });
+  timer = setTimeout(() => { if (playing) playRound(); }, (total - 0.1) * 1000);
+}
+
+const btn = document.getElementById('play');
+btn.addEventListener('click', () => {
+  if (!playing) {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0.8; master.connect(ctx.destination);
+    ctx.resume();
+    playing = true; btn.textContent = '⏸ Выключить музыку';
+    playRound();
+  } else {
+    playing = false; clearTimeout(timer);
+    master.disconnect();
+    btn.textContent = '🎵 Включить музыку';
+  }
+});
+</script>
+</body>
+</html>
